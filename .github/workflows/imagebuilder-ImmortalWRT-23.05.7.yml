@@ -53,7 +53,7 @@ jobs:
             echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/rockchip/armv8/immortalwrt-imagebuilder-23.05.7-rockchip-armv8.Linux-x86_64.tar.xz" >> $GITHUB_ENV
             ;;
           armsr_armv8)
-            echo "PROFILE=armsr_armv8" >> $GITHUB_ENV
+            echo "PROFILE=generic" >> $GITHUB_ENV
             echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/armsr/armv8/immortalwrt-imagebuilder-23.05.-armsr-armv8.Linux-x86_64.tar.xz" >> $GITHUB_ENV
             ;;
           *)
