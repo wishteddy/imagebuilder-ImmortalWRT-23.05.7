@@ -32,6 +32,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # 创建/上传 Release
+      actions: write    # 原有的 Delete workflow runs 需要，别漏
 
     steps:
     - name: Checkout
@@ -118,6 +121,27 @@ jobs:
       with:
         name: ImmortalWrt-23.05.7-${{ env.PROFILE }}-${{ env.FILE_DATE }}
         path: /tmp/bin_firmware
+
+
+    - name: Upload firmware to Release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        DEVICE: ${{ github.event.inputs.device || 'generic-x86-64' }}
+      run: |
+        set -e
+        TAG="ImmortalWrt-23.05.7-${DEVICE}"
+        TITLE="ImmortalWrt 23.05.7 ${DEVICE} (${FILE_DATE})"
+        NOTES="device=${DEVICE} profile=${PROFILE} run=${GITHUB_RUN_NUMBER}"
+        if gh release view "$TAG" >/dev/null 2>&1; then
+          gh release upload "$TAG" /tmp/bin_firmware/* --clobber
+          gh release edit "$TAG" --title "$TITLE" --notes "$NOTES"
+        else
+          gh release create "$TAG" \
+            --target "$GITHUB_SHA" \
+            --title "$TITLE" \
+            --notes "$NOTES" \
+            /tmp/bin_firmware/*
+        fi
 
     - name: Delete workflow runs
       uses: Mattraks/delete-workflow-runs@main
