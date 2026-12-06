@@ -116,7 +116,7 @@ jobs:
         sudo mkdir -p /tmp/bin_firmware
         sudo find bin -type f -exec sudo cp {} /tmp/bin_firmware/ \;
 
-    - name: Upload firmware to Artifact
+    - name: Upload firmware to Artifacts
       uses: actions/upload-artifact@v6
       with:
         name: ImmortalWrt-23.05.7-${{ env.PROFILE }}-${{ env.FILE_DATE }}
