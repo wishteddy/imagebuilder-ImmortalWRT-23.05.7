@@ -18,7 +18,7 @@ on:
         description: "ROOTFS_PARTSIZE(MB)，仅 Generic x86/64 生效；留空用固件默认值，选其它设备时忽略该输入"
         required: false
         default: ""
-        type: string
+        type: number
           
 env:
   UCI_CUSTOM_FILE: uci-custom
