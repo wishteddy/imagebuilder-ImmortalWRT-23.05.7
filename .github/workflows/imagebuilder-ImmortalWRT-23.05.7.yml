@@ -10,6 +10,7 @@ on:
         default: generic-x86-64
         type: choice
         options:
+          - armsr_armv8
           - generic-x86-64
           - cmcc_rax3000m
           - friendlyarm_nanopi-r4se
@@ -24,6 +25,8 @@ env:
   PACKAGES_LIST_FILE: packages/${{ github.event.inputs.device || 'generic-x86-64' }}/packages.list
   PACKAGES_FOLDER: packages/${{ github.event.inputs.device || 'generic-x86-64' }}/ipk
   ROOTFS_PARTSIZE: ${{ (github.event.inputs.device || 'generic-x86-64') == 'generic-x86-64' && github.event.inputs.rootfs_partsize || '' }}
+
+
   TZ: Asia/Shanghai
 
 jobs:
@@ -48,6 +51,10 @@ jobs:
           friendlyarm_nanopi-r4se)
             echo "PROFILE=friendlyarm_nanopi-r4se" >> $GITHUB_ENV
             echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/rockchip/armv8/immortalwrt-imagebuilder-23.05.7-rockchip-armv8.Linux-x86_64.tar.xz" >> $GITHUB_ENV
+            ;;
+          armsr_armv8)
+            echo "PROFILE=armsr_armv8" >> $GITHUB_ENV
+            echo "DOWNLOAD_URL=https://downloads.immortalwrt.org/releases/23.05.7/targets/armsr/armv8/immortalwrt-imagebuilder-23.05.-armsr-armv8.Linux-x86_64.tar.xz" >> $GITHUB_ENV
             ;;
           *)
             echo "Unknown device: ${{ github.event.inputs.device }}" >&2; exit 1
