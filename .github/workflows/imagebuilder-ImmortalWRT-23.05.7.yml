@@ -14,16 +14,6 @@ on:
           - generic-x86-64
           - cmcc_rax3000m
           - friendlyarm_nanopi-r4se
-          
-      uci-custom:
-        description: "是否使用首次启动时运行的自定义脚本"
-        required: true
-        default: yes
-        type: choice
-        options:
-          - yes
-          - no
-          
       rootfs_partsize:
         description: "ROOTFS_PARTSIZE(MB)，仅 Generic x86/64 生效；留空用固件默认值，选其它设备时忽略该输入"
         required: false
@@ -112,10 +102,7 @@ jobs:
         sudo mkdir -p $ROOT_DIRECTORY/files/etc/uci-defaults
         sudo mkdir -p $ROOT_DIRECTORY/packages
         # Copy custom setting file
-        if ${inputs.uci-custom}=yes; then
-          sudo cp $UCI_CUSTOM_FILE $ROOT_DIRECTORY/files/etc/uci-defaults
-        else
-        fi
+        sudo cp $UCI_CUSTOM_FILE $ROOT_DIRECTORY/files/etc/uci-defaults
         # Copy ipk files
         sudo cp $PACKAGES_FOLDER/*.ipk $ROOT_DIRECTORY/packages/ || true
 
