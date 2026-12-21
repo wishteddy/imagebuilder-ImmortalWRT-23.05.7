@@ -8,3 +8,6 @@ luci-i18n-ddns-zh-cn
 bind-host
 knot-host
 drill
+luci-i18n-homeproxy-zh-cn
+luci-app-unblockneteasemusic
+luci-i18n-zerotier-zh-cn
